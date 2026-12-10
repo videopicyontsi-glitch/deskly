@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DESKLY — Premium Desk Accessories</title>
+<meta name="claude:search" content="An online store homepage for walnut and hardwood desk accessories. Shoppers browse walnut stands, wool felt and vegan leather desk mats, filter by category and add items to a working cart. Clean minimal e-commerce look with a dark header, warm wood photography and white product cards, similar to a Shopify storefront.">
+
+
+<meta name="description" content="Premium walnut & hardwood desk accessories crafted for inspired work. Free worldwide shipping, 30-day returns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1b1a; --ink-2:#4a4744; --muted:#8a8580; --line:#e7e3de;
+  --bg:#ffffff; --soft:#f6f4f1; --card:#f3f1ee; --wood:#8a5a3b; --accent:#7b6cf6;
+  --dark:#1f1e1d; --radius:14px;
+  --sans:'Inter',system-ui,-apple-system,"Segoe UI",sans-serif; --display:'Jost','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* Announcement + header */
+.announce{background:var(--soft);color:var(--ink-2);font-size:12.5px;text-align:center;padding:9px 16px;letter-spacing:.02em}
+header{position:sticky;top:0;z-index:40;background:var(--dark);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:var(--sans);font-weight:700;font-size:23px;letter-spacing:.01em}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:34px;font-size:14.5px;color:#d9d6d2}
+.links a:hover{color:#fff}
+.icons{display:flex;align-items:center;gap:20px}
+.icons button{position:relative;display:grid;place-items:center;width:28px;height:28px;color:#fff}
+.icons svg{width:21px;height:21px}
+.count{position:absolute;top:-6px;right:-8px;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .2s}
+.count.on{transform:scale(1)}
+.icons .cur{width:auto;height:auto;font-size:13px;color:#d9d6d2;border:1px solid #444;border-radius:6px;padding:4px 8px}
+.icons .burger{display:none}
+
+/* Hero split */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 106px);max-height:900px}
+.hero-photo{position:relative;background:#2b2927 url(img/hero.jpg) center/cover no-repeat;color:#fff;padding:64px 56px;display:flex;flex-direction:column}
+.hero-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,24,23,.88) 0%,rgba(25,24,23,.55) 38%,rgba(25,24,23,0) 62%)}
+.hero-photo>*{position:relative}
+.hero h1{font-size:clamp(40px,5vw,66px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.hero p{margin-top:18px;max-width:400px;font-size:17px;color:#e6e2dd}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:15px;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-light{background:#fff;color:var(--ink);margin-top:30px;align-self:flex-start}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:hover{background:#000}
+.hero-side{background:var(--soft);padding:56px 48px;display:flex;flex-direction:column}
+.side-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:26px}
+.side-head h2{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.view{white-space:nowrap;font-size:14.5px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.view:hover{color:var(--wood)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+/* Product card */
+.card{display:flex;flex-direction:column}
+.card .ph{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;aspect-ratio:1/1.02}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .ph img{transform:scale(1.04)}
+.badge{position:absolute;top:12px;left:12px;background:#fff;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:20px;letter-spacing:.02em}
+.card h3{margin-top:14px;font-size:16.5px;font-weight:600;line-height:1.3}
+.card .desc{font-size:13.5px;color:var(--ink-2);margin-top:6px;min-height:40px}
+.price{margin-top:10px;font-weight:700;font-size:17px}
+.price small{font-weight:500;color:var(--muted);font-size:14px;margin-left:4px}
+.stars{font-size:13px;color:var(--muted);margin-top:4px;display:flex;gap:5px;align-items:center}
+.stars b{color:#e3a63b;font-weight:400}
+.stars{margin-bottom:14px}
+.add{margin-top:auto;background:var(--dark);color:#fff;border-radius:8px;padding:11px;font-weight:600;font-size:14.5px;transition:background .2s}
+.add:hover{background:#000}
+.add.done{background:var(--wood)}
+
+/* Trust bar */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fbfaf8}
+.trust .wrap{display:flex;justify-content:center;gap:56px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap;font-size:14.5px;color:var(--ink-2)}
+.trust span{display:inline-flex;gap:10px;align-items:center}
+.trust svg{width:20px;height:20px}
+
+/* Collection banner */
+.banner{position:relative;margin:96px auto 0;max-width:1240px;padding:0 32px}
+.banner-in{position:relative;border-radius:22px;overflow:hidden;background:#e9e6e1}
+.banner img{width:100%;height:360px;object-fit:cover}
+.banner-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(0deg,rgba(20,19,18,.25),rgba(20,19,18,.45))}
+.banner-text h2{font-family:var(--display);font-weight:400;letter-spacing:.42em;font-size:clamp(26px,4.4vw,54px);padding-left:.42em}
+.banner-text p{letter-spacing:.38em;font-size:13px;margin-top:14px;font-family:var(--display)}
+.ghost{margin-top:26px;border:1px solid rgba(255,255,255,.85);color:#fff;padding:10px 22px;font-size:12px;letter-spacing:.24em;font-family:var(--display);border-radius:2px;transition:background .2s,color .2s}
+.ghost:hover{background:#fff;color:var(--ink)}
+
+/* Shop */
+section.shop{padding:96px 0 40px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--wood);font-weight:600}
+.sec-head h2{font-size:34px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 16px;border-radius:20px;border:1px solid var(--line);font-size:14px;color:var(--ink-2);transition:all .2s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+
+/* Story */
+.story{margin-top:80px;background:var(--soft)}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:88px;padding-bottom:88px}
+.story h2{font-size:36px;letter-spacing:-.02em;line-height:1.15}
+.story p{color:var(--ink-2);margin-top:18px;font-size:16.5px;max-width:480px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.facts b{display:block;font-size:28px;font-weight:700}
+.facts span{font-size:13px;color:var(--muted)}
+.story-img{border-radius:20px;overflow:hidden;aspect-ratio:4/5;width:100%;max-width:420px;justify-self:center;background:url(img/prod/organizer-2.jpg) center/cover}
+
+/* Newsletter */
+.news{padding:88px 0;text-align:center}
+.news h2{font-size:30px;letter-spacing:-.02em}
+.news p{color:var(--ink-2);margin-top:10px}
+.news form{display:flex;gap:10px;max-width:460px;margin:28px auto 0}
+.news input{flex:1;border:1px solid var(--line);border-radius:10px;padding:13px 16px;font:inherit;font-size:15px;outline:none;background:#fff}
+.news input:focus{border-color:var(--ink)}
+
+footer{background:var(--dark);color:#bdb8b2;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-top:64px;padding-bottom:48px}
+footer h4{color:#fff;font-size:14px;margin-bottom:14px;font-weight:600}
+footer li{list-style:none;margin:8px 0}
+footer a:hover{color:#fff}
+.legal{border-top:1px solid #333;text-align:center;padding:20px;font-size:12.5px;color:#8a857f}
+
+/* Cart drawer */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:70;transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column}
+.cart-open .veil{opacity:1;pointer-events:auto}
+.cart-open .drawer{transform:none}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.d-head h3{font-size:18px}
+.d-body{flex:1;overflow:auto;padding:8px 24px}
+.line{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.line img{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--card)}
+.line h5{font-size:14.5px;font-weight:600}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+.qty button{width:28px;height:28px}
+.qty span{min-width:22px;text-align:center;font-size:14px}
+.rm{font-size:12px;color:var(--muted);text-decoration:underline;margin-top:6px;display:block}
+.empty{text-align:center;color:var(--muted);padding:60px 0}
+.d-foot{padding:20px 24px;border-top:1px solid var(--line)}
+.ship-bar{font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.ship-bar i{display:block;height:5px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}
+.ship-bar i u{display:block;height:100%;background:var(--wood);width:0;transition:width .3s}
+.sub{display:flex;justify-content:space-between;font-weight:700;font-size:17px;margin-bottom:14px}
+.d-foot .btn{width:100%;justify-content:center}
+
+/* Clickable cards */
+.card .ph,.card h3{cursor:pointer}
+.card h3:hover{color:var(--wood)}
+
+/* Film section */
+.film{padding:96px 0 0}
+.film .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.film h2{font-size:36px;letter-spacing:-.02em;line-height:1.15;margin-top:8px}
+.film p{color:var(--ink-2);margin-top:16px;font-size:16.5px;max-width:460px}
+.film ul{list-style:none;margin-top:24px;display:grid;gap:12px}
+.film li{display:flex;gap:12px;align-items:center;font-size:15px}
+.film li b{width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;color:var(--wood)}
+.vid{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#1f1e1d;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.vid button{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.9);border-radius:20px;padding:6px 12px;font-size:12.5px;font-weight:600}
+
+/* Product page */
+.pv{position:fixed;inset:0;z-index:50;background:#fff;overflow:auto;display:none}
+.pv.on{display:block}
+.pv-top{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:2}
+.pv-top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.back{font-weight:500;font-size:14.5px;display:inline-flex;gap:8px;align-items:center}
+.pv-main{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;padding-top:36px;padding-bottom:64px}
+.gal-main{border-radius:18px;overflow:hidden;background:var(--card);aspect-ratio:1;border:1px solid var(--line)}
+.gal-main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:flex;gap:12px;margin-top:12px}
+.thumbs button{width:84px;height:84px;border-radius:12px;overflow:hidden;border:2px solid transparent;background:var(--card)}
+.thumbs button.on{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:relative}.play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.35);color:#fff;font-size:20px}
+.gal-main video{width:100%;height:100%;object-fit:cover;display:block}
+.crumb{font-size:13px;color:var(--muted)}
+.pv h1{font-size:34px;letter-spacing:-.02em;line-height:1.15;margin-top:8px}
+.pv .stars{margin-top:10px;font-size:14px}
+.pv .price{font-size:26px;margin-top:16px}
+.pv .lead{color:var(--ink-2);margin-top:14px;font-size:16.5px}
+.feat{list-style:none;margin-top:18px;display:grid;gap:8px;font-size:15px}
+.feat li::before{content:"✓";color:var(--wood);font-weight:700;margin-right:10px}
+.buy{display:flex;gap:12px;margin-top:26px}
+.buy .qty{margin:0;height:50px}
+.buy .qty button{width:42px;height:48px;font-size:18px}
+.buy .add{flex:1;margin:0;height:50px;font-size:15.5px}
+.perks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:22px}
+.perks div{background:var(--soft);border-radius:12px;padding:12px;font-size:12.5px;color:var(--ink-2);text-align:center}
+.perks b{display:block;color:var(--ink);font-size:13.5px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+details:first-of-type{margin-top:26px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-weight:400;font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--ink-2);margin-top:10px;font-size:14.5px}
+.related{padding-bottom:80px}
+.related h2{font-size:26px;margin-bottom:24px;letter-spacing:-.01em}
+@media (max-width:860px){
+  .film .wrap,.pv-main{grid-template-columns:1fr;gap:32px}
+  .film{padding-top:64px}
+  .pv h1{font-size:28px}
+}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,120px);background:var(--dark);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;z-index:80;transition:transform .3s}
+.toast.on{transform:translate(-50%,0)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hero-side{padding:44px 28px}
+}
+@media (max-width:860px){
+  .wrap{padding:0 16px}
+  .links{display:none}
+  .icons .burger{display:grid}
+  .hero{grid-template-columns:1fr;max-height:none;min-height:0}
+  .hero-photo{min-height:560px;padding:44px 24px}
+  .hero-side{padding:40px 16px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:18px}
+  .mini-grid{gap:16px}
+  .banner{padding:0 16px;margin-top:64px}
+  .banner img{height:300px}
+  .story .wrap{grid-template-columns:1fr;gap:36px;padding-top:64px;padding-bottom:64px}
+  footer .wrap{grid-template-columns:1fr 1fr}
+  .trust .wrap{gap:14px 28px}
+  .icons .cur{display:none}
+}
+@media (max-width:480px){
+  .card h3{font-size:15px}
+  .card .desc{display:none}
+  .news form{flex-direction:column}
+}
+.mobile-menu{display:none;background:var(--dark);border-top:1px solid #333}
+.mobile-menu.on{display:block}
+.mobile-menu a{display:block;padding:14px 16px;color:#d9d6d2;border-bottom:1px solid #2c2b2a}
+</style>
+</head>
+<body>
+
+<div class="announce">Free worldwide shipping on orders over $49 · 30-day hassle-free returns</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">DESKLY<span>.</span></a>
+    <nav class="links">
+      <a href="#shop">Shop</a>
+      <a href="#collection">Collections</a>
+      <a href="#about">About</a>
+      <a href="#news">Journal</a>
+      <a href="#help">Help</a>
+    </nav>
+    <div class="icons">
+      <button aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      <button aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+      <button aria-label="Cart" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><span class="count" id="count">0</span></button>
+      <button class="cur" id="curBtn" aria-label="Currency">USD</button>
+      <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#shop">Shop</a><a href="#collection">Collections</a><a href="#about">About</a><a href="#news">Journal</a><a href="#help">Help</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-photo">
+    <h1>Upgrade<br>Your Space</h1>
+    <p>Walnut desk accessories and premium desk mats, made for inspired work.</p>
+    <a href="#shop" class="btn btn-light">Explore the Collection <span>→</span></a>
+  </div>
+  <div class="hero-side">
+    <div class="side-head">
+      <h2>Our Premium Collection</h2>
+      <a href="#shop" class="view">View All <span>→</span></a>
+    </div>
+    <div class="mini-grid" id="featured"></div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Fast Shipping Worldwide</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Secure Checkout &amp; Payment</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>30-Day Hassle-Free Returns</span>
+  </div>
+</div>
+
+<div class="banner" id="collection">
+  <div class="banner-in">
+    <img src="img/banner.jpg" alt="A desk set up with a DESKLY desk mat">
+    <div class="banner-text">
+      <h2>DESK COLLECTION</h2>
+      <p>WALNUT · FELT · LEATHER</p>
+      <a href="#shop" class="ghost">SHOP NOW</a>
+    </div>
+  </div>
+</div>
+
+<section class="film" id="film">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">See it in action</div>
+      <h2>Made for the way<br>you work.</h2>
+      <p>Every DESKLY piece is designed to bring warmth and order to your workspace: natural materials, clean lines and nothing you don't need.</p>
+      <ul>
+        <li><b>1</b>Choose your pieces: walnut, felt or leather</li>
+        <li><b>2</b>We ship worldwide, with tracking to your door</li>
+        <li><b>3</b>Love it, or return it within 30 days</li>
+      </ul>
+      <a href="#shop" class="btn btn-dark" style="margin-top:28px">Shop the collection <span>→</span></a>
+    </div>
+    <div class="vid">
+      <video id="filmVid" src="video/deskly-film.mp4" poster="video/poster.jpg" autoplay muted loop playsinline></video>
+      <button id="vidBtn" aria-label="Pause video">❚❚ Pause</button>
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">The Shop</div>
+        <h2>Everything for your desk</h2>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="story" id="about">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Our Story</div>
+      <h2 style="margin-top:8px">Calm desks.<br>Clear minds.</h2>
+      <p>DESKLY was born from a simple idea: the place where you work should feel as good as the work you do. Each piece is shaped from natural walnut and hardwood, finished by hand, and designed to bring warmth and order to your everyday setup.</p>
+      <div class="facts">
+        <div><b>Walnut</b><span>Natural materials</span></div>
+        <div><b>$49+</b><span>Free shipping</span></div>
+        <div><b>30</b><span>Day returns</span></div>
+      </div>
+    </div>
+    <div class="story-img" role="img" aria-label="A walnut desk setup"></div>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="wrap">
+    <h2>Join the DESKLY Journal</h2>
+    <p>Workspace ideas, new releases and 10% off your first order.</p>
+    <form id="newsForm">
+      <input type="email" required placeholder="Your email address" aria-label="Email">
+      <button class="btn btn-dark" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer id="help">
+  <div class="wrap">
+    <div>
+      <div class="logo" style="color:#fff">DESKLY<span>.</span></div>
+      <p style="margin-top:14px;max-width:280px">Walnut desk accessories and premium desk mats, made for inspired work.</p>
+    </div>
+    <div><h4>Shop</h4><ul><li><a href="#shop">All Products</a></li><li><a href="#shop">Keyboard</a></li><li><a href="#shop">Desk Mats</a></li><li><a href="#shop">Organizers</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Track Order</a></li><li><a href="#">Contact Us</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#news">Journal</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+  </div>
+  <div class="legal">© <span id="yr"></span> DESKLY. All rights reserved.</div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" aria-label="Shopping cart">
+  <div class="d-head"><h3>Your Cart</h3><button id="closeCart" aria-label="Close" style="font-size:24px;line-height:1">×</button></div>
+  <div class="d-body" id="lines"></div>
+  <div class="d-foot">
+    <div class="ship-bar" id="shipBar"></div>
+    <div class="sub"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+    <button class="btn btn-dark" id="checkout">Checkout <span>→</span></button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<div class="pv" id="pv" role="dialog" aria-label="Product details">
+  <div class="pv-top"><div class="wrap">
+    <a href="#shop" class="back">← Back to shop</a>
+    <a href="#shop" class="logo" style="font-size:20px">DESKLY<span>.</span></a>
+    <button class="back" onclick="openCart()">Cart (<span id="pvCount">0</span>)</button>
+  </div></div>
+  <div class="wrap pv-main" id="pvMain"></div>
+  <div class="wrap related"><h2>You may also like</h2><div class="grid" id="related"></div></div>
+</div>
+
+<script>
+const IMG=(id,n)=>Array.from({length:n},(_,i)=>`img/prod/${id}-${i+1}.jpg`);
+const PRODUCTS=[
+ {id:'leather',name:'DESKLY Vegan Leather Desk Mat',desc:'Water-resistant vegan leather, 100 × 50 cm.',usd:24.9,ils:89,imgs:IMG('leather',4),video:'video/leather.mp4',cat:'Desk Mats',badge:'Bestseller',featured:1},
+ {id:'felt',name:'DESKLY Wool Felt Desk Mat',desc:'Soft wool felt with non-slip backing, 100 × 50 cm.',usd:21.9,ils:79,imgs:IMG('felt',2),video:'video/felt.mp4',cat:'Desk Mats',featured:1},
+ {id:'organizer',name:'DESKLY Walnut Pen & Phone Stand',desc:'Walnut pen holder with brass posts and a phone slot.',usd:49.9,ils:179,imgs:IMG('organizer',4),cat:'Organizers',featured:1},
+ {id:'wrist',name:'DESKLY Walnut Wrist Rest',desc:'Solid walnut rest for comfortable typing.',usd:32.9,ils:119,imgs:IMG('wrist',4),cat:'Keyboard',featured:1},
+ {id:'phone',name:'DESKLY Walnut Phone Stand',desc:'Bent walnut stand that holds your phone upright.',usd:13.9,ils:49,imgs:IMG('phone',4),cat:'Organizers',badge:'New'},
+ {id:'pencup',name:'DESKLY Walnut Pen Block',desc:'A solid walnut cube that keeps your pen upright.',usd:12.5,ils:45,imgs:IMG('pencup',4),cat:'Organizers'}
+];
+PRODUCTS.forEach(p=>p.img=p.imgs[0]);
+const DETAILS={
+ leather:{lead:'A large desk mat in smooth vegan leather. It protects your desk, gives your mouse a smooth glide and wipes clean in seconds.',feat:['Water-resistant surface, easy to wipe clean','Soft suede-like non-slip backing','Large 100 × 50 cm, room for keyboard and mouse','Available in several colours'],size:'100 × 50 cm'},
+ felt:{lead:'A soft wool felt desk mat that warms up your workspace, quiets your keyboard and protects your desk from scratches.',feat:['Soft, warm wool felt surface','Non-slip dotted rubber backing','Large 100 × 50 cm','Scratch-resistant and durable'],size:'100 × 50 cm'},
+ organizer:{lead:'A walnut stand that keeps your pens upright between brass-finish posts, with a slot in front for your phone.',feat:['Walnut wood base','Brass-finish posts','Holds pens and your phone','Compact footprint'],size:'Approx. 20 × 8 cm'},
+ wrist:{lead:'A solid walnut wrist rest that keeps your wrists in a natural position while you type, and looks great with any keyboard.',feat:['Solid walnut wood','Smooth rounded edges','Supports a natural typing position','Available for different keyboard sizes'],size:'Several lengths to fit your keyboard'},
+ phone:{lead:'A simple, beautiful phone stand made from a single bent piece of walnut. Holds your phone upright for calls, videos and notifications.',feat:['Bent walnut wood','Fits all phone sizes','Works in portrait and landscape','Small footprint on your desk'],size:'Compact desktop size'},
+ pencup:{lead:'A small solid walnut cube with a hole for one pen. Keeps your favourite pen upright and always within reach.',feat:['Solid walnut cube','Holds one pen or pencil','Minimal, clean design','Great as a small gift'],size:'3.5 × 3.5 × 3.5 cm'}
+};
+const FREE_SHIP=49;
+let cur=load('deskly_cur','USD'), cart=load('deskly_cart',{}), filter='All';
+function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const $=s=>document.querySelector(s);
+const fmt=(p,c=cur)=>c==='USD'?'$'+p.usd.toFixed(2):'₪'+p.ils;
+const money=n=>cur==='USD'?'$'+n.toFixed(2):'₪'+Math.round(n);
+
+function card(p){
+  return `<article class="card">
+    <div class="ph" data-open="${p.id}">${p.badge?`<span class="badge">${p.badge}</span>`:''}<img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+    <h3 data-open="${p.id}">${p.name}</h3><div class="desc">${p.desc}</div>
+    <div class="price">$${p.usd.toFixed(2)}<small>/ ₪${p.ils}</small></div>
+    <button class="add" data-id="${p.id}">Add to Cart</button>
+  </article>`;
+}
+function render(){
+  $('#featured').innerHTML=PRODUCTS.filter(p=>p.featured).map(card).join('');
+  const cats=['All',...new Set(PRODUCTS.map(p=>p.cat))];
+  $('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===filter?'on':''}" data-cat="${c}">${c}</button>`).join('');
+  $('#grid').innerHTML=PRODUCTS.filter(p=>filter==='All'||p.cat===filter).map(card).join('');
+  $('#curBtn').textContent=cur==='USD'?'USD':'ILS';
+  renderCart();
+}
+function renderCart(){
+  const ids=Object.keys(cart).filter(id=>cart[id]>0);
+  const n=ids.reduce((s,id)=>s+cart[id],0);
+  const c=$('#count'); c.textContent=n; c.classList.toggle('on',n>0);
+  const usdTotal=ids.reduce((s,id)=>s+PRODUCTS.find(p=>p.id===id).usd*cart[id],0);
+  const total=ids.reduce((s,id)=>{const p=PRODUCTS.find(p=>p.id===id);return s+(cur==='USD'?p.usd:p.ils)*cart[id]},0);
+  $('#lines').innerHTML=ids.length?ids.map(id=>{const p=PRODUCTS.find(p=>p.id===id);return `<div class="line">
+    <img src="${p.img}" alt=""><div><h5>${p.name}</h5>
+    <div class="qty"><button data-q="-1" data-id="${id}">−</button><span>${cart[id]}</span><button data-q="1" data-id="${id}">+</button></div>
+    <a href="#" class="rm" data-rm="${id}">Remove</a></div><b>${money((cur==='USD'?p.usd:p.ils)*cart[id])}</b></div>`}).join('')
+    :'<div class="empty">Your cart is empty.<br><br><a href="#shop" class="view" onclick="closeCart()">Start shopping →</a></div>';
+  $('#subtotal').textContent=money(total);
+  const left=FREE_SHIP-usdTotal;
+  $('#shipBar').innerHTML=(left>0?`You're <b>$${left.toFixed(2)}</b> away from free shipping`:'🎉 You unlocked free shipping')+`<i><u style="width:${Math.min(100,usdTotal/FREE_SHIP*100)}%"></u></i>`;
+  save('deskly_cart',cart);
+}
+let pvQty=1;
+function showProduct(id){
+  const p=PRODUCTS.find(x=>x.id===id), d=DETAILS[id]; if(!p){$('#pv').classList.remove('on');return}
+  pvQty=1;
+  const gal=[...p.imgs,...(p.video?[p.video]:[])];
+  $('#pvMain').innerHTML=`
+    <div><div class="gal-main" id="galMain"><img src="${gal[0]}" alt="${p.name}"></div>
+      <div class="thumbs">${gal.map((g,i)=>`<button class="${i?'':'on'}" data-g="${g}" aria-label="${g.endsWith('.mp4')?'Video':'Photo '+(i+1)}">${g.endsWith('.mp4')?`<span class="play">▶</span><img src="${p.imgs[0]}" alt="">`:`<img src="${g}" alt="">`}</button>`).join('')}</div></div>
+    <div><div class="crumb">Shop / ${p.cat}</div><h1>${p.name}</h1>
+      <div class="price">$${p.usd.toFixed(2)}<small>/ ₪${p.ils}</small></div>
+      <p class="lead">${d.lead}</p>
+      <ul class="feat">${d.feat.map(f=>`<li>${f}</li>`).join('')}</ul>
+      <div class="buy"><div class="qty"><button data-pq="-1" aria-label="Less">−</button><span id="pvQty">1</span><button data-pq="1" aria-label="More">+</button></div>
+        <button class="add" data-id="${p.id}" data-many="1">Add to Cart</button></div>
+      <div class="perks"><div><b>Free shipping</b>on orders over $49</div><div><b>30-day returns</b>no questions asked</div><div><b>Secure checkout</b>cards &amp; PayPal</div></div>
+      <details open><summary>Details &amp; size</summary><p>${d.size}. Natural materials: grain and tone may vary slightly from piece to piece.</p></details>
+      <details><summary>Shipping</summary><p>Orders are processed within 1–3 business days and shipped with tracking. Delivery usually takes 7–20 business days depending on your location.</p></details>
+      <details><summary>Returns</summary><p>Not in love? Return it within 30 days of delivery for a full refund. Contact us and we'll guide you through it.</p></details>
+    </div>`;
+  $('#related').innerHTML=PRODUCTS.filter(x=>x.id!==id).slice(0,4).map(card).join('');
+  $('#pvCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+  $('#pv').classList.add('on'); $('#pv').scrollTop=0; document.body.style.overflow='hidden';
+  document.title=p.name+' — DESKLY';
+}
+function route(){
+  const h=location.hash.slice(1);
+  if(h.startsWith('p-')) showProduct(h.slice(2));
+  else if($('#pv').classList.contains('on')){$('#pv').classList.remove('on');document.body.style.overflow='';document.title='DESKLY — Premium Desk Accessories';
+    if(h){const t=document.getElementById(h); if(t) t.scrollIntoView();}}
+}
+window.addEventListener('hashchange',route);
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)}
+function openCart(){document.body.classList.add('cart-open')}
+function closeCart(){document.body.classList.remove('cart-open')}
+
+document.addEventListener('click',e=>{
+  const add=e.target.closest('.add');
+  const op=e.target.closest('[data-open]'); if(op){location.hash='p-'+op.dataset.open;return}
+  const g=e.target.closest('[data-g]'); if(g){const u=g.dataset.g;$('#galMain').innerHTML=u.endsWith('.mp4')?`<video src="${u}" autoplay muted loop playsinline></video>`:`<img src="${u}" alt="">`;document.querySelectorAll('.thumbs button').forEach(b=>b.classList.toggle('on',b===g));return}
+  const pq=e.target.closest('[data-pq]'); if(pq){pvQty=Math.max(1,pvQty+ +pq.dataset.pq);$('#pvQty').textContent=pvQty;return}
+  if(add){const id=add.dataset.id;cart[id]=(cart[id]||0)+(add.dataset.many?pvQty:1);renderCart();$('#pvCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+    add.textContent='Added ✓';add.classList.add('done');setTimeout(()=>{add.textContent='Add to Cart';add.classList.remove('done')},1300);
+    toast(PRODUCTS.find(p=>p.id===id).name+' added to cart');return}
+  const chip=e.target.closest('.chip'); if(chip){filter=chip.dataset.cat;render();return}
+  const q=e.target.closest('[data-q]'); if(q){const id=q.dataset.id;cart[id]=Math.max(0,cart[id]+ +q.dataset.q);if(!cart[id])delete cart[id];renderCart();return}
+  const rm=e.target.closest('[data-rm]'); if(rm){e.preventDefault();delete cart[rm.dataset.rm];renderCart();return}
+});
+$('#cartBtn').onclick=openCart; $('#closeCart').onclick=closeCart; $('#veil').onclick=closeCart;
+$('#curBtn').onclick=()=>{cur=cur==='USD'?'ILS':'USD';save('deskly_cur',cur);renderCart();$('#curBtn').textContent=cur==='USD'?'USD':'ILS';toast('Cart currency: '+cur)};
+$('#burger').onclick=()=>$('#mobileMenu').classList.toggle('on');
+document.querySelectorAll('#mobileMenu a').forEach(a=>a.onclick=()=>$('#mobileMenu').classList.remove('on'));
+$('#checkout').onclick=()=>toast(Object.keys(cart).length?'Checkout will be connected to the payment provider':'Your cart is empty');
+$('#newsForm').onsubmit=e=>{e.preventDefault();e.target.reset();toast('Thanks for subscribing!')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+$('#yr').textContent=new Date().getFullYear();
+$('#vidBtn').onclick=()=>{const v=$("#filmVid");if(v.paused){v.play().catch(()=>{});$('#vidBtn').textContent='❚❚ Pause'}else{v.pause();$('#vidBtn').textContent='▶ Play'}};
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){$("#filmVid").removeAttribute('autoplay');$('#vidBtn').textContent='▶ Play'}
+render(); route();
+</script>
+</body>
+</html>
