@@ -246,6 +246,7 @@ details p{color:var(--ink-2);margin-top:10px;font-size:14.5px}
 }
 .mobile-menu{display:none;background:var(--dark);border-top:1px solid #333}
 .mobile-menu.on{display:block}
+.mobile-menu[hidden]{display:none}
 .mobile-menu a{display:block;padding:14px 16px;color:#d9d6d2;border-bottom:1px solid #2c2b2a}
 </style>
 </head>
@@ -271,9 +272,9 @@ details p{color:var(--ink-2);margin-top:10px;font-size:14.5px}
       <button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobileMenu">
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile menu" hidden>
     <a href="#shop">Shop</a><a href="#collection">Collections</a><a href="#about">About</a><a href="#news">Journal</a><a href="#help">Help</a>
-  </div>
+  </nav>
 </header>
 
 <section class="hero">
@@ -287,7 +288,27 @@ details p{color:var(--ink-2);margin-top:10px;font-size:14.5px}
       <h2>Our Premium Collection</h2>
       <a href="#shop" class="view">View All <span>→</span></a>
     </div>
-    <div class="mini-grid" id="featured"></div>
+    <div class="mini-grid" id="featured"><article class="card">
+    <div class="ph" data-open="leather"><span class="badge">Bestseller</span><img src="img/prod/leather-1.jpg" alt="DESKLY Vegan Leather Desk Mat" loading="lazy"></div>
+    <h3 data-open="leather">DESKLY Vegan Leather Desk Mat</h3><div class="desc">Water-resistant vegan leather, 100 × 50 cm.</div>
+    <div class="price">$24.90<small>/ ₪89</small></div>
+    <button class="add" data-id="leather">Add to Cart</button>
+  </article><article class="card">
+    <div class="ph" data-open="felt"><img src="img/prod/felt-1.jpg" alt="DESKLY Wool Felt Desk Mat" loading="lazy"></div>
+    <h3 data-open="felt">DESKLY Wool Felt Desk Mat</h3><div class="desc">Soft wool felt with non-slip backing, 100 × 50 cm.</div>
+    <div class="price">$21.90<small>/ ₪79</small></div>
+    <button class="add" data-id="felt">Add to Cart</button>
+  </article><article class="card">
+    <div class="ph" data-open="organizer"><img src="img/prod/organizer-1.jpg" alt="DESKLY Walnut Pen &amp; Phone Stand" loading="lazy"></div>
+    <h3 data-open="organizer">DESKLY Walnut Pen &amp; Phone Stand</h3><div class="desc">Walnut pen holder with brass posts and a phone slot.</div>
+    <div class="price">$49.90<small>/ ₪179</small></div>
+    <button class="add" data-id="organizer">Add to Cart</button>
+  </article><article class="card">
+    <div class="ph" data-open="wrist"><img src="img/prod/wrist-1.jpg" alt="DESKLY Walnut Wrist Rest" loading="lazy"></div>
+    <h3 data-open="wrist">DESKLY Walnut Wrist Rest</h3><div class="desc">Solid walnut rest for comfortable typing.</div>
+    <div class="price">$32.90<small>/ ₪119</small></div>
+    <button class="add" data-id="wrist">Add to Cart</button>
+  </article></div>
   </div>
 </section>
 
@@ -339,7 +360,37 @@ details p{color:var(--ink-2);margin-top:10px;font-size:14.5px}
       </div>
       <div class="chips" id="chips"></div>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid"><article class="card">
+    <div class="ph" data-open="leather"><span class="badge">Bestseller</span><img src="img/prod/leather-1.jpg" alt="DESKLY Vegan Leather Desk Mat" loading="lazy"></div>
+    <h3 data-open="leather">DESKLY Vegan Leather Desk Mat</h3><div class="desc">Water-resistant vegan leather, 100 × 50 cm.</div>
+    <div class="price">$24.90<small>/ ₪89</small></div>
+    <button class="add" data-id="leather">Add to Cart</button>
+  </article><article class="card">
+    <div class="ph" data-open="felt"><img src="img/prod/felt-1.jpg" alt="DESKLY Wool Felt Desk Mat" loading="lazy"></div>
+    <h3 data-open="felt">DESKLY Wool Felt Desk Mat</h3><div class="desc">Soft wool felt with non-slip backing, 100 × 50 cm.</div>
+    <div class="price">$21.90<small>/ ₪79</small></div>
+    <button class="add" data-id="felt">Add to Cart</button>
+  </article><article class="card">
+    <div class="ph" data-open="organizer"><img src="img/prod/organizer-1.jpg" alt="DESKLY Walnut Pen &amp; Phone Stand" loading="lazy"></div>
+    <h3 data-open="organizer">DESKLY Walnut Pen &amp; Phone Stand</h3><div class="desc">Walnut pen holder with brass posts and a phone slot.</div>
+    <div class="price">$49.90<small>/ ₪179</small></div>
+    <button class="add" data-id="organizer">Add to Cart</button>
+  </article><article class="card">
+    <div class="ph" data-open="wrist"><img src="img/prod/wrist-1.jpg" alt="DESKLY Walnut Wrist Rest" loading="lazy"></div>
+    <h3 data-open="wrist">DESKLY Walnut Wrist Rest</h3><div class="desc">Solid walnut rest for comfortable typing.</div>
+    <div class="price">$32.90<small>/ ₪119</small></div>
+    <button class="add" data-id="wrist">Add to Cart</button>
+  </article><article class="card">
+    <div class="ph" data-open="phone"><span class="badge">New</span><img src="img/prod/phone-1.jpg" alt="DESKLY Walnut Phone Stand" loading="lazy"></div>
+    <h3 data-open="phone">DESKLY Walnut Phone Stand</h3><div class="desc">Bent walnut stand that holds your phone upright.</div>
+    <div class="price">$13.90<small>/ ₪49</small></div>
+    <button class="add" data-id="phone">Add to Cart</button>
+  </article><article class="card">
+    <div class="ph" data-open="pencup"><img src="img/prod/pencup-1.jpg" alt="DESKLY Walnut Pen Block" loading="lazy"></div>
+    <h3 data-open="pencup">DESKLY Walnut Pen Block</h3><div class="desc">A solid walnut cube that keeps your pen upright.</div>
+    <div class="price">$12.50<small>/ ₪45</small></div>
+    <button class="add" data-id="pencup">Add to Cart</button>
+  </article></div>
   </div>
 </section>
 
@@ -428,6 +479,9 @@ const FREE_SHIP=49;
 let cur=load('deskly_cur','USD'), cart=load('deskly_cart',{}), filter='All';
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+if(!cart||typeof cart!=='object'||Array.isArray(cart))cart={};
+for(const k in cart){if(!PRODUCTS.some(p=>p.id===k)||!(cart[k]>0))delete cart[k]}
+save('deskly_cart',cart);
 const $=s=>document.querySelector(s);
 const fmt=(p,c=cur)=>c==='USD'?'$'+p.usd.toFixed(2):'₪'+p.ils;
 const money=n=>cur==='USD'?'$'+n.toFixed(2):'₪'+Math.round(n);
@@ -513,8 +567,8 @@ document.addEventListener('click',e=>{
 });
 $('#cartBtn').onclick=openCart; $('#closeCart').onclick=closeCart; $('#veil').onclick=closeCart;
 $('#curBtn').onclick=()=>{cur=cur==='USD'?'ILS':'USD';save('deskly_cur',cur);renderCart();$('#curBtn').textContent=cur==='USD'?'USD':'ILS';toast('Cart currency: '+cur)};
-$('#burger').onclick=()=>$('#mobileMenu').classList.toggle('on');
-document.querySelectorAll('#mobileMenu a').forEach(a=>a.onclick=()=>$('#mobileMenu').classList.remove('on'));
+$('#burger').onclick=()=>{const m=$('#mobileMenu');m.hidden=!m.hidden;m.classList.toggle('on',!m.hidden)};
+document.querySelectorAll('#mobileMenu a').forEach(a=>a.onclick=()=>{$('#mobileMenu').classList.remove('on');$('#mobileMenu').hidden=true});
 $('#checkout').onclick=()=>toast(Object.keys(cart).length?'Checkout will be connected to the payment provider':'Your cart is empty');
 $('#newsForm').onsubmit=e=>{e.preventDefault();e.target.reset();toast('Thanks for subscribing!')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
